@@ -1,5 +1,9 @@
 1. [Init FPBluetooth library](#init)
-1. [Create CentralManager](#Create-CentralManager)
+2. [Create CentralManager](#Create-CentralManager)
+2. [Start scan](#Start-scan)
+2. [Connect to device](#Connect-to-device)
+2. [Discover services](#Discover-services)
+2. [Discover characteristic](#Discover-characteristic)
 
 #init
 ```ActionScript
