@@ -1,4 +1,5 @@
 1. [Init FPBluetooth library](#init)
+1. [Create CentralManager](#Create-CentralManager)
 
 #init
 ```ActionScript
@@ -6,9 +7,55 @@ import ru.flashpress.bluetooth.FPBluetooth;
 import ru.flashpress.bluetooth.data.FPBluetoothOptions;
 
 FPBluetooth.demo(this.stage);
-//
 var options:FPBluetoothOptions = new FPBluetoothOptions();
 FPBluetooth.init(options);
+trace('   version:', FPBluetooth.VERSION+'.'+FPBluetooth.BUILD);
+trace('   available:', FPBluetooth.available);
+trace('   platform:', FPBluetooth.platform);
+```
+
+#Create CentralManager
+```ActionScript
+import ru.flashpress.bluetooth.managers.central.FPCentralManager;
+import ru.flashpress.bluetooth.managers.central.FPcmInitOptions;
+import ru.flashpress.bluetooth.events.FPBluetoothEvent;
+import ru.flashpress.bluetooth.constants.FPbtState;
+
+var initOptions:FPcmInitOptions = new FPcmInitOptions(null, true);
+var centralManager:FPCentralManager = new FPCentralManager(initOptions);
+centralManager.addEventListener(FPBluetoothEvent.UPDATE_STATE, managerUpdateStateHandler);
+
+function managerUpdateStateHandler(event:FPBluetoothEvent):void
+{
+    trace('managerUpdateStateHandler, state:', event.state);
+	if (event.state == FPbtState.POWERED_ON) {
+		startScan();
+	}
+}
+```
+
+#Start scan
+```ActionScript
+import ru.flashpress.bluetooth.managers.central.FPcmScanOptions;
+import ru.flashpress.bluetooth.events.FPCentralManagerEvent;
+
+function startScan():void
+{
+	trace('startScan');
+	var options:FPcmScanOptions = new FPcmScanOptions(false, null);
+	centralManager.startScan(options);
+	centralManager.addEventListener(FPCentralManagerEvent.PERIPHERAL_DISCOVER, peripheralDiscoverHandler);
+}
+
+function peripheralDiscoverHandler(event:FPCentralManagerEvent):void
+{
+	trace('peripheralDiscoverHandler');
+	trace('	name: '+event.peripheral.name);
+	trace('	uuid: '+event.peripheral.uuid);
+	trace('	id: '+event.peripheral.id);
+	//
+	connectToDevice(event.peripheral);
+}
 ```
 
 
