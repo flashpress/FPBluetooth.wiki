@@ -1,3 +1,18 @@
+1. [Init FPBluetooth library](#init)
+
+#init
+```ActionScript
+import ru.flashpress.bluetooth.FPBluetooth;
+import ru.flashpress.bluetooth.data.FPBluetoothOptions;
+
+FPBluetooth.demo(this.stage);
+//
+var options:FPBluetoothOptions = new FPBluetoothOptions();
+FPBluetooth.init(options);
+```
+
+
+
 ```ActionScript3
 import ru.flashpress.bluetooth.managers.central.FPCentralManager;
 import ru.flashpress.bluetooth.managers.central.FPcmInitOptions;
