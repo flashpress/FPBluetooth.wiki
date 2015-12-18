@@ -1,4 +1,4 @@
-```
+```ActionScript3
 import ru.flashpress.bluetooth.managers.central.FPCentralManager;
 import ru.flashpress.bluetooth.managers.central.FPcmInitOptions;
 import ru.flashpress.bluetooth.data.FPBluetoothOptions;
