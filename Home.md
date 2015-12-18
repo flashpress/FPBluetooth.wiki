@@ -1,1 +1,1 @@
-Welcome to the FPBluetooth wiki!
+* [FindDevices Example](https://github.com/flashpress/FPBluetooth/wiki/FindDevices-Example)
